@@ -1,9 +1,3 @@
-/* ==========================================================================
-   The MG Technology · Main stylesheet
-   ========================================================================== */
-
-/* Font (self-hosted DM Sans, SIL Open Font License, see fonts/OFL.txt)
-   ========================================================================== */
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
@@ -12,8 +6,7 @@
   src: url("../fonts/dm-sans.woff2") format("woff2");
 }
 
-/* Design tokens
-   ========================================================================== */
+
 :root {
   --bg: #12161c;
   --bg-alt: #151a21;
@@ -33,8 +26,7 @@
   --header-height: 68px;
 }
 
-/* Base
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -109,8 +101,7 @@ ul {
   left: 10px;
 }
 
-/* Buttons
-   ========================================================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -151,8 +142,6 @@ ul {
   font-size: 14px;
 }
 
-/* Header
-   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -211,8 +200,6 @@ ul {
   color: var(--heading);
 }
 
-/* Hero
-   ========================================================================== */
 .hero {
   padding: 96px 0 104px;
   border-bottom: 1px solid var(--border);
@@ -281,8 +268,6 @@ ul {
   text-align: center;
 }
 
-/* Sections
-   ========================================================================== */
 .section {
   padding: 92px 0;
   border-bottom: 1px solid var(--border);
@@ -313,7 +298,6 @@ ul {
   background: var(--surface);
 }
 
-/* About */
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -339,7 +323,6 @@ ul {
   font-size: 15px;
 }
 
-/* Products */
 .product {
   display: flex;
   align-items: center;
@@ -391,7 +374,6 @@ ul {
   background: var(--accent);
 }
 
-/* Contact */
 .contact {
   display: flex;
   flex-wrap: wrap;
@@ -460,8 +442,6 @@ ul {
   opacity: 0.85;
 }
 
-/* Footer
-   ========================================================================== */
 .site-footer {
   padding-top: 56px;
 }
@@ -555,8 +535,6 @@ ul {
   font-size: 13px;
 }
 
-/* 404 page
-   ========================================================================== */
 .not-found {
   display: flex;
   flex-direction: column;
@@ -584,8 +562,6 @@ ul {
   margin: 14px 0 30px;
 }
 
-/* Responsive
-   ========================================================================== */
 @media (max-width: 900px) {
   .hero .wrap {
     grid-template-columns: 1fr;
