@@ -1,7 +1,3 @@
-/* ==========================================================================
-   The Mind Gate Technology · Smooth in-page navigation
-   Scrolls to a section without adding "#section" to the address bar.
-   ========================================================================== */
 (function () {
   "use strict";
 
