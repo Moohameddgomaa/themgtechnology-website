@@ -548,20 +548,6 @@ ul {
   line-height: 1.6;
 }
 
-.founder-mail {
-  padding-bottom: 1px;
-  border-bottom: 1px solid var(--border-hover);
-  color: var(--text);
-  font-size: 14px;
-  text-decoration: none;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.founder-mail:hover {
-  border-color: var(--accent);
-  color: var(--heading);
-}
-
 .footer-bottom {
   padding: 22px 0 28px;
   border-top: 1px solid var(--border);
