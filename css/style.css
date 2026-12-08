@@ -356,9 +356,15 @@ ul {
   padding-bottom: 44px;
 }
 
+.footer-brand {
+  width: fit-content;
+  text-align: center;
+}
+
 .footer-brand img {
+  display: block;
   width: 44px;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
 }
 
 .footer-brand-name {
