@@ -392,6 +392,22 @@ ul {
   outline-offset: 3px;
 }
 
+.dev-banner-blue .dev-banner-btn {
+  background: #1f5ed6;
+}
+
+.dev-banner-blue .dev-banner-btn:hover {
+  background: #1748a8;
+}
+
+.dev-banner-blue .dev-banner-btn:focus-visible {
+  outline-color: #1f5ed6;
+}
+
+.dev-banner-blue .dev-banner-btn {
+  margin-top: 26px;
+}
+
 .dev-banner-media {
   position: relative;
   align-self: stretch;
