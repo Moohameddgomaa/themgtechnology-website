@@ -317,6 +317,33 @@ ul {
   font-size: 20px;
 }
 
+.product-text {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.dev-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+
+.dev-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #a9baf0;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .product-actions {
   display: flex;
   flex-wrap: wrap;
