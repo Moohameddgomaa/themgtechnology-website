@@ -8,18 +8,18 @@
 
 
 :root {
-  --bg: #12161c;
-  --bg-alt: #151a21;
-  --surface: #1a2029;
-  --border: #262d38;
-  --border-hover: #3a4351;
-  --heading: #e7eaef;
-  --text: #b3bbc6;
-  --muted: #848d9a;
-  --accent: #5574d4;
-  --accent-hover: #6483e0;
-  --accent-soft: rgba(85, 116, 212, 0.12);
-  --accent-line: rgba(85, 116, 212, 0.28);
+  --bg: #0b0b0c;
+  --bg-alt: #111113;
+  --surface: #17171a;
+  --border: #26262b;
+  --border-hover: #3c3c43;
+  --heading: #f1f1f3;
+  --text: #b9bcc2;
+  --muted: #8b8e95;
+  --accent: #d4d6db;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(212, 214, 219, 0.08);
+  --accent-line: rgba(212, 214, 219, 0.22);
   --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1140px;
   --radius: 12px;
@@ -118,7 +118,7 @@ ul {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: #0b0b0c;
 }
 
 .btn-primary:hover {
@@ -147,7 +147,7 @@ ul {
   top: 0;
   z-index: 40;
   border-bottom: 1px solid var(--border);
-  background: rgba(18, 22, 28, 0.88);
+  background: rgba(11, 11, 12, 0.88);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -181,7 +181,7 @@ ul {
 .hero {
   padding: 96px 0 104px;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, #141920 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #161618 0%, var(--bg) 100%);
 }
 
 .hero .wrap {
@@ -212,7 +212,7 @@ ul {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: radial-gradient(120% 90% at 50% 0%, #1d2430 0%, #151a21 60%);
+  background: radial-gradient(120% 90% at 50% 0%, #202023 0%, #121214 60%);
 }
 
 .emblem::before {
@@ -446,7 +446,7 @@ ul {
   border: 1px solid var(--accent-line);
   border-radius: 999px;
   background: var(--accent-soft);
-  color: #a9baf0;
+  color: #d4d6db;
   font-size: 13px;
   font-weight: 500;
 }
