@@ -155,7 +155,7 @@ ul {
 .site-header .wrap {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 24px;
   height: var(--header-height);
 }
@@ -176,28 +176,6 @@ ul {
   font-size: 15.5px;
   font-weight: 600;
   white-space: nowrap;
-}
-
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.menu ul {
-  display: flex;
-  gap: 28px;
-}
-
-.menu ul a {
-  color: var(--text);
-  font-size: 14.5px;
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.menu ul a:hover {
-  color: var(--heading);
 }
 
 .hero {
@@ -612,10 +590,6 @@ ul {
 @media (max-width: 640px) {
   .wrap {
     padding: 0 20px;
-  }
-
-  .menu ul {
-    display: none;
   }
 
   .hero {
