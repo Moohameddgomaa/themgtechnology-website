@@ -1532,86 +1532,122 @@ html:not(.js) .ly {
   letter-spacing: -0.035em;
 }
 
-.cta-mail {
+.swipe {
+  --sw: 0px;
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 8px 8px 8px 30px;
+  justify-content: center;
+  width: min(100%, 420px);
+  height: 76px;
+  padding-left: 56px;
   border: 1px solid #3a3a42;
   border-radius: 999px;
+  background: #101012;
   color: var(--heading);
-  font-size: clamp(18px, 2.2vw, 26px);
-  font-weight: 500;
   text-decoration: none;
   overflow: hidden;
-  transition: border-color 0.4s var(--ease), transform 0.5s var(--ease), color 0.4s var(--ease);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.cta-mail::before {
-  content: "";
+.swipe-fill {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(calc(360deg - var(--slash)), #8e929c 0%, #f1f2f5 50%, #aeb2bb 100%);
-  transform: translateX(-102%) skewX(-12deg);
-  transition: transform 0.7s var(--ease);
+  inset: 0 auto 0 0;
+  width: calc(var(--sw) + 68px);
+  border-radius: 999px;
+  background: linear-gradient(calc(360deg - var(--slash)), #70747d 0%, #e8e9ed 55%, #b4b8c0 100%);
+  opacity: 0.9;
 }
 
-.cta-mail:hover::before,
-.cta-mail:focus-visible::before {
-  transform: translateX(0) skewX(0);
-}
-
-.cta-mail:hover,
-.cta-mail:focus-visible {
-  color: #0b0b0c;
-  border-color: #d4d6db;
-}
-
-.cta-text,
-.cta-orb {
+.swipe-label {
   position: relative;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: linear-gradient(100deg, #8b8e95 20%, #ffffff 50%, #8b8e95 80%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: swipe-shine 3.2s linear infinite;
+  opacity: calc(1 - var(--sw) / 160);
 }
 
-.cta-orb {
+@keyframes swipe-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.swipe-knob {
+  position: absolute;
+  top: 8px;
+  left: 8px;
   width: 58px;
   height: 58px;
   border-radius: 50%;
   background: #d4d6db;
+  transform: translateX(var(--sw));
+  cursor: grab;
+  box-shadow: 0 6px 24px -8px rgba(212, 214, 219, 0.6);
 }
 
-.cta-orb::before,
-.cta-orb::after {
+.swipe.is-drag .swipe-knob { cursor: grabbing; }
+
+.swipe.is-back .swipe-knob,
+.swipe.is-back .swipe-fill { transition: transform 0.5s var(--ease), width 0.5s var(--ease); }
+
+.swipe.is-nudge .swipe-knob { animation: swipe-nudge 0.9s var(--ease); }
+
+@keyframes swipe-nudge {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(36px); }
+  65% { transform: translateX(14px); }
+}
+
+.swipe-knob::before,
+.swipe-knob::after {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  background: #0b0b0c;
 }
 
-.cta-orb::before {
+.swipe-knob::before {
   width: 22px;
   height: 2px;
-  transform: translate(-50%, -50%);
-  transition: transform 0.5s var(--ease);
+  background: #0b0b0c;
+  transform: translate(-60%, -50%);
 }
 
-.cta-orb::after {
+.swipe-knob::after {
   width: 9px;
   height: 9px;
-  background: none;
   border-top: 2px solid #0b0b0c;
   border-right: 2px solid #0b0b0c;
-  transform: translate(2px, -50%) rotate(45deg) translate(-4px, 4px);
-  top: 50%;
+  transform: translate(-2px, -50%) rotate(45deg) translate(-3px, 3px);
 }
 
-.cta-mail:hover .cta-orb::before {
-  transform: translate(-30%, -50%);
-}
+.swipe:focus-visible { outline: 2px solid #d4d6db; outline-offset: 4px; }
 
-.cta-addr {
+.cta-note {
+  max-width: 34ch;
   margin: 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+.rm .swipe-label { animation: none; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }

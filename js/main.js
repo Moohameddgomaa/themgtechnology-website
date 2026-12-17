@@ -742,7 +742,7 @@
       });
     });
 
-    $$(".pill, .mag").forEach(function (btn) {
+    $$(".pill").forEach(function (btn) {
       btn.addEventListener("pointermove", function (e) {
         var r = btn.getBoundingClientRect();
         var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
@@ -752,6 +752,71 @@
       btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
     });
   }
+
+
+  /* ------------------------------------------------------------------ */
+  /* Swipe to contact                                                    */
+  /* ------------------------------------------------------------------ */
+
+  (function swipeSetup() {
+    var el = $(".swipe");
+    var knob = el && $(".swipe-knob", el);
+    if (!knob) return;
+    var drag = null;
+    var KNOB = 58, PAD = 8;
+
+    function max() { return el.clientWidth - KNOB - PAD * 2; }
+    function set(x) { el.style.setProperty("--sw", x.toFixed(1) + "px"); }
+    function back() {
+      el.classList.add("is-back");
+      set(0);
+      setTimeout(function () { el.classList.remove("is-back"); }, 560);
+    }
+
+    el.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    knob.addEventListener("pointerdown", function (e) {
+      e.preventDefault();
+      drag = { x: e.clientX, id: e.pointerId, moved: false };
+      el.classList.remove("is-back", "is-nudge");
+      el.classList.add("is-drag");
+      try { knob.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+
+    knob.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var x = clamp(e.clientX - drag.x, 0, max());
+      if (x > 4) drag.moved = true;
+      set(x);
+    });
+
+    function end() {
+      if (!drag) return;
+      var done = parseFloat(el.style.getPropertyValue("--sw")) >= max() * 0.86;
+      var moved = drag.moved;
+      drag = null;
+      el.classList.remove("is-drag");
+      if (done) {
+        window.open(el.href, "_blank", "noopener");
+        setTimeout(back, 700);
+      } else {
+        back();
+        if (!moved) { el.classList.add("is-nudge"); setTimeout(function () { el.classList.remove("is-nudge"); }, 950); }
+      }
+    }
+    knob.addEventListener("pointerup", end);
+    knob.addEventListener("pointercancel", end);
+
+    // A plain mouse or touch click only teaches the gesture; keyboard activation still follows the link.
+    el.addEventListener("click", function (e) {
+      if (e.detail === 0) return;
+      e.preventDefault();
+      if (!drag) {
+        el.classList.add("is-nudge");
+        setTimeout(function () { el.classList.remove("is-nudge"); }, 950);
+      }
+    });
+  })();
 
   /* ------------------------------------------------------------------ */
   /* Film grain                                                          */
