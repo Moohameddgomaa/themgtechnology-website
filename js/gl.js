@@ -296,8 +296,8 @@
   };
 
   function forge(now) {
-    if (MG.started < 0) return { form: 0, reveal: -2.5 };
-    if (MG.instant) return { form: 1, reveal: 2.5 };
+    if (MG.started < 0) return { form: 0, reveal: 2.5 };
+    if (MG.instant) return { form: 1, reveal: -2.5 };
     var t = (now - MG.started) / 1000;
     var r = Math.min(1, t / 1.9);
     r = 1 - Math.pow(1 - r, 3);
@@ -309,6 +309,7 @@
   MG.render = function (s) {
     if (!MG.ok) return;
     var now = performance.now();
+    if (MG.started < 0 && !document.documentElement.classList.contains("intro")) MG.start(true);
     var fg = forge(now);
 
     var g = bg.gl;
