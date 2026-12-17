@@ -26,8 +26,11 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png?v=2">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/logo.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+  <script src="js/gl.js" defer></script>
   <script src="js/main.js" defer></script>
   <script type="application/ld+json">
 {
@@ -89,85 +92,104 @@
   </script>
 </head>
 <body>
+  <div class="veil" aria-hidden="true"><i class="veil-line"></i></div>
+  <canvas class="grain" aria-hidden="true"></canvas>
+  <div class="flash" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <div class="bgfx" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="The Mind Gate Technology, back to top">
-        <img src="images/logo.png" alt="" width="36" height="34">
+        <img src="images/logo.webp" alt="" width="36" height="34">
         <span>The Mind Gate Technology</span>
       </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><i></i><i></i></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="#products">Products</a>
+        <a href="#development">Development</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap">
-        <div>
-          <h1>Technology that works for you, built with care.</h1>
-          <p class="hero-lead">The Mind Gate Technology builds software products, develops custom software for clients and shares practical knowledge across the world of technology.</p>
+    <div class="gate" id="top">
+      <div class="gate-stage">
+        <div class="gate-void" aria-hidden="true">
+          <canvas class="void-tunnel"></canvas>
+          <div class="void-glow"></div>
+          <div class="beam"></div>
+          <p class="void-tag"><span>Learn</span><span>Build</span><span>Innovate</span></p>
         </div>
-        <div class="emblem" aria-hidden="true">
-          <img src="images/logo.png" alt="" width="442" height="415">
-          <span class="emblem-tagline">LEARN · BUILD · INNOVATE</span>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-alt" id="products">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Products</h2>
+        <div class="half half-a">
+          <canvas class="gl-bg" aria-hidden="true"></canvas>
+          <section class="hero">
+            <div class="logo-slot" aria-hidden="true">
+              <div class="rays"><i></i><i></i><i></i></div>
+              <i class="reflect"></i>
+              <canvas class="gl-logo" aria-hidden="true"></canvas>
+              <div class="logo3d">
+                <i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i><i class="ly"></i>
+                <img class="face" src="images/logo.webp" alt="" width="600" height="564" fetchpriority="high">
+                <i class="sheen"></i><i class="glint"></i>
+              </div>
+            </div>
+            <h1 class="hero-title"><span class="w"><span>Technology</span></span> <span class="w"><span>that</span></span> <span class="w"><span>works</span></span> <span class="w"><span>for</span></span> <span class="w"><span>you,</span></span> <span class="w"><span>built</span></span> <span class="w"><span>with</span></span> <span class="w"><span>care.</span></span></h1>
+            <p class="hero-lead">The Mind Gate Technology builds software products, develops custom software for clients and shares practical knowledge across the world of technology.</p>
+          </section>
         </div>
-        <div class="dev-banner dev-banner-blue">
-          <div class="dev-banner-copy">
-            <h3>Software products.</h3>
+        <canvas class="dust" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    <section class="doors" aria-label="Products and development">
+      <div class="wrap doors-grid">
+        <div class="door-slot"><article class="door door-blue wipe" id="products">
+          <div class="door-media"><img class="door-img" src="images/products-1400.webp" srcset="images/products-800.webp 800w, images/products-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 600px" alt="Glass tiles on a stone stand, one glowing blue" width="1400" height="788" loading="lazy"></div>
+          <div class="door-body">
+            <h2 class="door-label">Products</h2>
+            <h3 class="door-title">Software products.</h3>
             <p>Tools and apps designed and built in-house by The Mind Gate Technology.</p>
-            <a class="dev-banner-btn" href="https://products.themgtechnology.com">Explore products</a>
+            <a class="pill" href="https://products.themgtechnology.com">Explore products</a>
           </div>
-          <div class="dev-banner-media"><img class="dev-banner-img" src="images/products-1400.webp" srcset="images/products-800.webp 800w, images/products-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 620px" alt="Glass tiles on a stone stand, one glowing blue" width="1400" height="788" loading="lazy"></div>
-        </div>
-      </div>
-    </section>
+        </article></div>
 
-    <section class="section" id="development">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Development</h2>
-        </div>
-        <div class="dev-banner">
-          <div class="dev-banner-copy">
-            <h3>Have an idea? We&rsquo;ll build it.</h3>
+        <div class="door-slot"><article class="door door-jade wipe" id="development">
+          <div class="door-media"><img class="door-img" src="images/development-1400.webp" srcset="images/development-800.webp 800w, images/development-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 600px" alt="A laptop, a phone and a desktop computer showing custom software" width="1400" height="788" loading="lazy"></div>
+          <div class="door-body">
+            <h2 class="door-label">Development</h2>
+            <h3 class="door-title">Have an idea? We&rsquo;ll build it.</h3>
             <p>Custom web, mobile and desktop software, designed and built by The Mind Gate Technology.</p>
-            <ul class="dev-banner-chips">
+            <ul class="chips">
               <li>Web</li>
               <li>Mobile</li>
               <li>Desktop</li>
             </ul>
-            <a class="dev-banner-btn" href="https://development.themgtechnology.com">Explore development</a>
+            <a class="pill" href="https://development.themgtechnology.com">Explore development</a>
           </div>
-          <div class="dev-banner-media"><img class="dev-banner-img" src="images/development-1400.webp" srcset="images/development-800.webp 800w, images/development-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 620px" alt="A laptop, a phone and a desktop computer showing custom software" width="1400" height="788" loading="lazy"></div>
-        </div>
+        </article></div>
       </div>
     </section>
 
-    <section class="section section-alt" id="about">
+    <section class="about" id="about">
       <div class="wrap">
-        <div class="section-head">
-          <h2>About the company</h2>
-          <p>The Mind Gate Technology is a software company that builds its own products, develops custom software for clients and shares knowledge across the world of technology. Everything we do follows the three ideas in our name.</p>
-        </div>
-        <div class="pillars card">
+        <h2 class="about-title">About the company</h2>
+        <p class="about-lead" data-fill>The Mind Gate Technology is a software company that builds its own products, develops custom software for clients and shares knowledge across the world of technology. Everything we do follows the three ideas in our name.</p>
+        <div class="pillars">
           <div class="pillar">
-            <h3>Learn</h3>
+            <h3><span>Learn</span></h3>
             <p>Clear, practical knowledge that helps people understand the technology they use.</p>
           </div>
           <div class="pillar">
-            <h3>Build</h3>
+            <h3><span>Build</span></h3>
             <p>Products that solve real problems for everyday users and professionals.</p>
           </div>
           <div class="pillar">
-            <h3>Innovate</h3>
+            <h3><span>Innovate</span></h3>
             <p>New ideas, tested on real hardware and in real use before they are released.</p>
           </div>
         </div>
@@ -177,14 +199,23 @@
 
   <footer class="site-footer">
     <div class="wrap">
+      <div class="cta-band">
+        <p class="cta-lead">Have an idea? Let's build it together.</p>
+        <a class="cta-mail mag" href="mailto:contact@themgtechnology.com">
+          <span class="cta-text">Say hello</span>
+          <span class="cta-orb" aria-hidden="true"></span>
+        </a>
+        <p class="cta-addr">contact@themgtechnology.com</p>
+      </div>
+
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="images/logo.png" alt="" width="44" height="41">
+          <img src="images/logo.webp" alt="" width="44" height="41">
           <div class="footer-brand-name">The Mind Gate Technology</div>
           <div class="footer-tagline">LEARN · BUILD · INNOVATE</div>
         </div>
 
-        <div>
+        <div id="contact">
           <h2 class="footer-title">Contact us</h2>
           <ul class="footer-links">
             <li><a href="mailto:contact@themgtechnology.com">contact@themgtechnology.com</a></li>
@@ -217,6 +248,7 @@
           <p class="founder-connect">Connect With <a href="https://card.themgtechnology.com/" target="_blank" rel="noopener">Mohamed</a></p>
         </div>
       </div>
+
 
       <div class="footer-bottom">© 2026 The MG Technology. All rights reserved.</div>
     </div>
